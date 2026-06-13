@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Birthday Surprise 🎁</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #0b0b1a, #05050f);
+    color: white;
+  }
+
+  /* CENTER START SCREEN */
+  .container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 5;
+  }
+
+  .box {
+    width: 160px;
+    height: 160px;
+    background: linear-gradient(145deg, #ff4d6d, #ffb703);
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(255,255,255,0.2);
+  }
+
+  .lid {
+    width: 170px;
+    height: 45px;
+    background: linear-gradient(145deg, #ffb703, #ff4d6d);
+    position: absolute;
+    top: -45px;
+    left: -5px;
+    border-radius: 10px;
+    transition: 0.6s ease;
+  }
+
+  .open .lid {
+    transform: rotateX(120deg) translateY(-80px);
+    opacity: 0;
+  }
+
+  h1 {
+    margin-top: 20px;
+    font-size: 2.5em;
+    opacity: 0;
+    transition: 1s;
+  }
+
+  p {
+    font-size: 1.2em;
+    opacity: 0;
+    transition: 1s;
+  }
+
+  .open h1,
+  .open p {
+    opacity: 1;
+  }
+
+  #msg::after {
+    content: "|";
+    animation: blink 0.8s infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* 🎞️ FULLSCREEN SLIDESHOW */
+  .slideshow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    filter: brightness(0.6);
+  }
+
+  .slide.active {
+    opacity: 1;
+  }
+
+  .caption {
+    position: absolute;
+    bottom: 80px;
+    width: 100%;
+    text-align: center;
+    font-size: 1.5em;
+    z-index: 2;
+    text-shadow: 0 0 20px black;
+    opacity: 0;
+    transition: 1s;
+  }
+
+  .caption.show {
+    opacity: 1;
+  }
+
+  /* hearts */
+  .heart {
+    position: absolute;
+    color: pink;
+    font-size: 18px;
+    animation: floatUp 6s linear infinite;
+    z-index: 10;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SLIDESHOW BACKGROUND -->
+<div class="slideshow hidden" id="slideshow">
+  <img class="slide active" src="img 1 (1).jpeg">
+  <img class="slide" src="img 1 (1).jpg">
+  <img class="slide" src="img 1 (2).jpeg">
+  <img class="slide" src="img 1 (2).jpg">
+</div>
+
+<div class="caption" id="caption">💖 Memories Loading...</div>
+
+<!-- START SCREEN -->
+<div class="container" id="container">
+
+  <div class="box" id="box">
+    <div class="lid"></div>
+  </div>
+
+  <h1 id="title">🎉 Happy Birthday!</h1>
+  <p id="msg">Click the gift to open your surprise 🎁</p>
+
+</div>
+
+<script>
+const box = document.getElementById("box");
+const container = document.getElementById("container");
+const slideshow = document.getElementById("slideshow");
+const caption = document.getElementById("caption");
+const msgEl = document.getElementById("msg");
+
+const name = "Myloves";
+const message = "I’m really glad you’re in my life, and I don’t say that enough. You make even ordinary days feel better just by being you. I love the way you laugh and how it can completely change my mood in seconds. Being with you feels easy, like I don’t have to pretend or act different. I appreciate all the little things you do, even the ones you probably don’t notice yourself. Whenever I think about the future, you’re always part of it in a really natural way. Thank you for being patient with me and caring the way you do. I just want you to know that you matter to me more than words can fully explain";
+
+document.getElementById("title").innerText = `🎉 Happy Birthday, ${name}! 🎂`;
+
+box.addEventListener("click", () => {
+  container.classList.add("open");
+
+  slideshow.classList.remove("hidden");
+  caption.classList.add("show");
+
+  typeMessage(message);
+
+  startSlideshow();
+  startHearts();
+});
+
+/* ✍️ Typing animation */
+function typeMessage(text) {
+  msgEl.innerText = "";
+  let i = 0;
+
+  function type() {
+    if (i < text.length) {
+      msgEl.innerText += text.charAt(i);
+      i++;
+      setTimeout(type, 40);
+    }
+  }
+
+  type();
+}
+
+/* 🖼️ FULL SLIDESHOW */
+function startSlideshow() {
+  const slides = document.querySelectorAll(".slide");
+  const captions = [
+    "💖 Beautiful memories begin here",
+    "🎉 Laughter, joy, and fun moments",
+    "✨ Unforgettable times together",
+    "🎂 A special day worth celebrating"
+  ];
+
+  let index = 0;
+
+  setInterval(() => {
+    slides[index].classList.remove("active");
+
+    index = (index + 1) % slides.length;
+
+    slides[index].classList.add("active");
+    caption.innerText = captions[index];
+  }, 3000);
+}
+
+/* 💖 Hearts */
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "💖";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 250);
+}
+</script>
+
+</body>
+</html>
